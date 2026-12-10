@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethio Digital Hub | የኢትዮጵያ ዲጂታል ማዕከል</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp bilingual typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
+          },
+          colors: {
+            ethio: {
+              emerald: '#065F46',
+              dark: '#044E3B',
+              light: '#ECFDF5',
+              gold: '#D97706',
+              goldLight: '#FEF3C7',
+              crimson: '#B91C1C'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .ethiopic-flag-bar {
+      background: linear-gradient(90deg, #059669 0%, #059669 33.3%, #F59E0B 33.3%, #F59E0B 66.6%, #DC2626 66.6%, #DC2626 100%);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- Top Subtle Accent Bar -->
+  <div class="h-1.5 w-full ethiopic-flag-bar"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3.5 gap-3">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-600 text-white flex items-center justify-center shadow-md shrink-0">
+            <i class="fa-solid fa-layer-group text-xl text-amber-300"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 id="brandTitle" class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
+                Ethio Digital Hub
+              </h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                v1.2 Prototype
+              </span>
+            </div>
+            <p id="brandSubtitle" class="text-xs text-slate-500 font-medium">
+              የኢትዮጵያ ዲጂታል ማዕከል · Knowledge & Business Library
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Language Switcher & Admin Upload -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Instant Bilingual Toggle -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Language Switcher">
+            <button id="btnLangEn" onclick="setLanguage('en')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-emerald-800 shadow-sm">
+              English
+            </button>
+            <button id="btnLangAm" onclick="setLanguage('am')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+              አማርኛ
+            </button>
+          </div>
+
+          <!-- Admin Add Resource Button -->
+          <button onclick="openAdminModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer">
+            <i class="fa-solid fa-cloud-arrow-up text-amber-300"></i>
+            <span id="btnAdminLabel">Admin Upload</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Search Section -->
+  <section class="bg-gradient-to-b from-emerald-950 via-emerald-900 to-slate-900 text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <!-- Subtle Geometric Pattern Overlay -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#F59E0B 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+    <div class="max-w-5xl mx-auto relative z-10 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs font-semibold mb-4">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span id="heroBadge">Verified Educational References & Original Ethiopian Business Tools</span>
+      </div>
+
+      <h2 id="heroHeading" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
+        Learn. Work. Grow.
+      </h2>
+      <p id="heroSubheading" class="text-sm sm:text-base text-emerald-100/90 max-w-2xl mx-auto mb-7 leading-relaxed">
+        Searchable Ethiopian curriculum guides, Entrance & Exit exam practice packs, Excel KPI dashboards, and accounting templates in English and Amharic.
+      </p>
+
+      <!-- Main Search Box -->
+      <div class="max-w-3xl mx-auto">
+        <div class="relative flex items-center bg-white rounded-2xl shadow-xl border border-slate-200/80 p-1.5 focus-within:ring-4 focus-within:ring-amber-400/30 transition-all">
+          <div class="pl-3.5 pr-2 text-slate-400">
+            <i class="fa-solid fa-magnifying-glass text-base sm:text-lg"></i>
+          </div>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="handleFilterChange()"
+            placeholder="Search by grade, subject, exam year, Excel dashboard, or keyword..."
+            class="w-full py-2.5 sm:py-3 px-2 text-slate-900 placeholder-slate-400 text-sm sm:text-base focus:outline-none bg-transparent"
+          />
+          <button
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            class="hidden px-2.5 py-1.5 text-slate-400 hover:text-slate-600 text-sm"
+            title="Clear search"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <button
+            onclick="handleFilterChange()"
+            id="searchBtnText"
+            class="px-5 py-2.5 sm:py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm transition-colors shrink-0 shadow-sm cursor-pointer"
+          >
+            Search
+          </button>
+        </div>
+
+        <!-- Quick Search Tags -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs">
+          <span id="popularSearchesLabel" class="text-emerald-200/80 font-medium">Quick tags:</span>
+          <button onclick="quickSearch('Entrance')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">Grade 12 Entrance</button>
+          <button onclick="quickSearch('Exit Exam')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">University Exit Exam</button>
+          <button onclick="quickSearch('KPI')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">Bank KPI Excel</button>
+          <button onclick="quickSearch('VAT')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">Ethiopian VAT & Tax</button>
+          <button onclick="quickSearch('M&E')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">NGO M&E</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content & Filter Controls -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Filter Bar Card -->
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        
+        <!-- Category Pills -->
+        <div class="flex flex-wrap items-center gap-1.5" id="categoryPills">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Dropdown Filters: Year & Access Level -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+          <!-- Year Filter -->
+          <div class="w-full sm:w-auto">
+            <label for="yearFilter" class="sr-only">Academic Year</label>
+            <select id="yearFilter" onchange="handleFilterChange()" class="w-full sm:w-48 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <!-- Access Filter -->
+          <div class="w-full sm:w-auto">
+            <label for="accessFilter" class="sr-only">Access Level</label>
+            <select id="accessFilter" onchange="handleFilterChange()" class="w-full sm:w-44 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <!-- Reset All Filters -->
+          <button onclick="resetAllFilters()" id="resetFiltersBtn" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs sm:text-sm font-medium transition shrink-0 cursor-pointer" title="Reset Filters">
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Summary & Stats Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+      <div class="flex items-center gap-2">
+        <span id="resultsCountText" class="text-sm font-bold text-slate-800">Showing 12 resources</span>
+        <span class="text-slate-300">|</span>
+        <span id="statsFreePaidText" class="text-xs text-slate-500 font-medium">8 Free · 4 Commercial Templates</span>
+      </div>
+      <div class="flex items-center gap-3 text-xs text-slate-500">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <span id="legendVerified">Verified Public Reference</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="legendOriginal">Original Hub Resource</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Resource Catalogue Grid -->
+    <div id="resourceGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Cards injected dynamically -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center my-6">
+      <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+        <i class="fa-solid fa-folder-open"></i>
+      </div>
+      <h3 id="emptyTitle" class="text-lg font-bold text-slate-800 mb-1">No matching resources found</h3>
+      <p id="emptyDesc" class="text-sm text-slate-500 max-w-md mx-auto mb-5">
+        Try adjusting your search keywords, changing the academic year, or resetting the category filters.
+      </p>
+      <button onclick="resetAllFilters()" id="emptyResetBtn" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold transition cursor-pointer">
+        Reset All Filters
+      </button>
+    </div>
+
+    <!-- Platform Architecture & Governance Info Banner -->
+    <div class="mt-12 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-scale-balanced text-lg"></i>
+          </div>
+          <div>
+            <h4 id="govTitle1" class="text-sm font-bold text-slate-900 mb-1">Copyright & Source Integrity</h4>
+            <p id="govDesc1" class="text-xs text-slate-600 leading-relaxed">
+              Official Ministry of Education and NBE materials are clearly attributed as verified public references. Practice exams and Excel tools are original Hub creations.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-lock text-lg"></i>
+          </div>
+          <div>
+            <h4 id="govTitle2" class="text-sm font-bold text-slate-900 mb-1">Safe Merchant Checkout</h4>
+            <p id="govDesc2" class="text-xs text-slate-600 leading-relaxed">
+              Commercial Excel workbooks use verified Telebirr & Bank Merchant APIs. Personal account numbers, PINs, and OTPs are never requested or exposed in code.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-arrows-rotate text-lg"></i>
+          </div>
+          <div>
+            <h4 id="govTitle3" class="text-sm font-bold text-slate-900 mb-1">Live Catalogue Management</h4>
+            <p id="govDesc3" class="text-xs text-slate-600 leading-relaxed">
+              Administrators can upload new exam years, study guides, and Excel tools immediately using the Admin Upload portal without touching source code.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-8 px-4 sm:px-6 lg:px-8 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg bg-emerald-800 text-amber-300 flex items-center justify-center font-bold">
+          <i class="fa-solid fa-layer-group"></i>
+        </span>
+        <div>
+          <span class="text-white font-semibold">Ethio Digital Hub (የኢትዮጵያ ዲጂታል ማዕከል)</span>
+          <span class="block text-slate-500">Addis Ababa, Ethiopia · Bilingual Education & Business Knowledge Platform</span>
+        </div>
+      </div>
+      <div class="text-center sm:text-right text-slate-500">
+        <p id="footerNote">Functional Searchable Library & Merchant Prototype · Built for Ethiopian Students & Professionals</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- RESOURCE PREVIEW & DOWNLOAD / CHECKOUT MODAL                          -->
+  <!-- ===================================================================== -->
+  <div id="previewModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/65 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden transform transition-all my-auto">
+      <!-- Modal Header -->
+      <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5" id="modalBadges">
+            <!-- Badges injected here -->
+          </div>
+          <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
+            Resource Title
+          </h3>
+          <p id="modalSecondaryTitle" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+            Amharic / English Subtitle
+          </p>
+        </div>
+        <button onclick="closePreviewModal()" class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-500 flex items-center justify-center shrink-0 transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-5 max-h-[72vh] overflow-y-auto">
+        <!-- Metadata Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-xs">
+          <div>
+            <span class="text-slate-400 block" id="lblModalYear">Academic Year</span>
+            <span id="modalYear" class="font-bold text-slate-800">2026 (2018 E.C.)</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block" id="lblModalFormat">File Format</span>
+            <span id="modalFormat" class="font-bold text-slate-800">PDF Guide</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block" id="lblModalLang">Language</span>
+            <span id="modalLang" class="font-bold text-slate-800">English & Amharic</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block" id="lblModalAccess">Access / Price</span>
+            <span id="modalPrice" class="font-bold text-emerald-700">Free (ነፃ)</span>
+          </div>
+        </div>
+
+        <!-- Full Description -->
+        <div>
+          <h4 id="lblModalOverview" class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Overview & Purpose</h4>
+          <p id="modalDescription" class="text-sm text-slate-700 leading-relaxed">
+            Detailed description goes here.
+          </p>
+        </div>
+
+        <!-- Included Contents / Sheets -->
+        <div>
+          <h4 id="lblModalContents" class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Included Sections / Workbook Sheets</h4>
+          <ul id="modalContentsList" class="space-y-2 text-sm text-slate-700 bg-slate-50/70 p-4 rounded-xl border border-slate-200/70">
+            <!-- List items injected dynamically -->
+          </ul>
+        </div>
+
+        <!-- Source Attribution & Copyright Notice -->
+        <div class="rounded-xl p-3.5 bg-emerald-50/70 border border-emerald-200/80 flex items-start gap-3">
+          <i class="fa-solid fa-circle-check text-emerald-700 mt-0.5"></i>
+          <div class="text-xs text-emerald-950 leading-relaxed">
+            <span class="font-bold block mb-0.5" id="lblModalAttribution">Source Attribution & Verification</span>
+            <span id="modalAttributionText">Verified public reference or original Hub content.</span>
+          </div>
+        </div>
+
+        <!-- Simulated Merchant Checkout Box (Shown only for Paid items when triggered) -->
+        <div id="merchantCheckoutBox" class="hidden rounded-xl border-2 border-amber-400 bg-amber-50/60 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-bold">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+              </span>
+              <div>
+                <h5 id="checkoutTitle" class="text-sm font-bold text-slate-900">Telebirr & Bank Merchant Gateway</h5>
+                <p id="checkoutSubtitle" class="text-xs text-slate-600">Official Merchant API Verification Flow (Demo)</p>
+              </div>
+            </div>
+            <span id="checkoutAmountBadge" class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 font-bold text-xs">
+              350 ETB
+            </span>
+          </div>
+
+          <p id="checkoutSecurityNote" class="text-xs text-slate-700 leading-relaxed bg-white p-3 rounded-lg border border-amber-200">
+            <strong>Security Notice:</strong> In production, clicking below generates an official Telebirr Merchant payment request token or CBE/Chapa invoice reference. Never enter your PIN or OTP on third-party forms.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button onclick="simulateMerchantPayment()" id="btnConfirmDemoOrder" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer">
+              <i class="fa-solid fa-check-circle mr-1.5"></i>
+              <span id="btnSimulatePayText">Simulate Verified Merchant Payment & Download Sample</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="closePreviewModal()" id="btnModalClose" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          Close
+        </button>
+
+        <div id="modalPrimaryActionArea" class="flex items-center gap-2">
+          <!-- Dynamic Free Download or Paid Checkout Button -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADMIN UPLOAD / ADD NEW RESOURCE MODAL                                 -->
+  <!-- ===================================================================== -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/65 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="bg-emerald-900 text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-cloud-arrow-up text-amber-300 text-lg"></i>
+          <div>
+            <h3 id="adminModalTitle" class="text-base sm:text-lg font-bold">Admin Resource Publisher</h3>
+            <p id="adminModalSub" class="text-xs text-emerald-200">Add a new bilingual resource directly to the live catalogue</p>
+          </div>
+        </div>
+        <button onclick="closeAdminModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="adminUploadForm" onsubmit="handleAdminSubmit(event)" class="p-6 space-y-4 max-h-[78vh] overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" id="lblFormTitleEn">Resource Title (English) *</label>
+            <input type="text" id="inputTitleEn" required placeholder="e.g., Grade 12 Economics Mock Exam" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" id="lblFormTitleAm">Resource Title (Amharic) *</label>
+            <input type="text" id="inputTitleAm" required placeholder="ምሳሌ፡ የ12ኛ ክፍል ኢኮኖሚክስ ሙከራ ፈተና" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" id="lblFormCategory">Category *</label>
+            <select id="inputCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="education">Education (ትምህርት)</option>
+              <option value="business">Business & Finance (ንግድ)</option>
+              <option value="excel">Excel & Dashboards (ኤክሴል)</option>
+              <option value="career">Career & M&E (ስራ እና M&E)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" id="lblFormYear">Academic Year *</label>
+            <select id="inputYear" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="2026">2026 (2018 E.C.)</option>
+              <option value="2025">2025 (2017 E.C.)</option>
+              <option value="2024">2024 (2016 E.C.)</option>
+              <option value="Evergreen">Evergreen / Template</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" id="lblFormFormat">Format *</label>
+            <select id="inputFormat" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="PDF">PDF Document</option>
+              <option value="XLSX">Excel Workbook (.XLSX)</option>
+              <option value="Interactive Guide">Interactive Guide</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" id="lblFormSource">Verification Type</label>
+            <select id="inputVerified" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="original">Original Hub Resource</option>
+              <option value="verified">Verified Public Reference</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" id="lblFormAccess">Access Type</label>
+            <select id="inputAccess" onchange="togglePriceInput()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="free">Free (ነፃ)</option>
+              <option value="premium">Premium (የሚከፈልበት)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" id="lblFormPrice">Price (ETB)</label>
+            <input type="number" id="inputPrice" value="0" min="0" step="10" disabled class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-100 text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" id="lblFormDescEn">Description (English) *</label>
+          <textarea id="inputDescEn" rows="2" required placeholder="Describe what students or professionals will gain from this resource..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" id="lblFormDescAm">Description (Amharic) *</label>
+          <textarea id="inputDescAm" rows="2" required placeholder="ስለዚህ ፋይል ወይም መማሪያ አጭር ማብራሪያ በአማርኛ ይጻፉ..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100">
+          <button type="button" onclick="closeAdminModal()" id="btnCancelAdmin" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-50 cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" id="btnPublishAdmin" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+            <i class="fa-solid fa-plus mr-1"></i> Publish to Catalogue
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-xs sm:text-sm font-medium max-w-sm">
+      <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-check"></i>
+      </span>
+      <span id="toastMessage">Action completed successfully.</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION STATE, BILINGUAL DICTIONARY & INTERACTIVE LOGIC           -->
+  <!-- ===================================================================== -->
+  <script>
+    // Current UI Language ('en' or 'am')
+    let currentLang = 'en';
+    let selectedCategory = 'all';
+    let activeResourceId = null;
+
+    // UI Translations Dictionary
+    const uiStrings = {
+      en: {
+        brandTitle: "Ethio Digital Hub",
+        brandSubtitle: "የኢትዮጵያ ዲጂታል ማዕከል · Knowledge & Business Library",
+        btnAdminLabel: "Admin Upload",
+        heroBadge: "Verified Educational References & Original Ethiopian Business Tools",
+        heroHeading: "Learn. Work. Grow.",
+        heroSubheading: "Searchable Ethiopian curriculum guides, Entrance & Exit exam practice packs, Excel KPI dashboards, and accounting templates in English and Amharic.",
+        searchPlaceholder: "Search by grade, subject, exam year, Excel dashboard, or keyword...",
+        searchBtnText: "Search",
+        popularSearchesLabel: "Quick tags:",
+        categories: {
+          all: "All Resources",
+          education: "Education",
+          business: "Business & Finance",
+          excel: "Excel & Dashboards",
+          career: "Career & M&E"
+        },
+        years: {
+          all: "All Years / Editions",
+          "2026": "2026 (2018 E.C.)",
+          "2025": "2025 (2017 E.C.)",
+          "2024": "2024 (2016 E.C.)",
+          "Evergreen": "Evergreen / Templates"
+        },
+        access: {
+          all: "All Access Levels",
+          free: "Free Resources (ነፃ)",
+          premium: "Premium Templates (ETB)"
+        },
+        verifiedBadge: "Verified Public Reference",
+        originalBadge: "Original Hub Resource",
+        freeLabel: "Free",
+        etbLabel: "ETB",
+        previewBtn: "Preview & Access",
+        downloadFreeBtn: "Download Free Resource (.TXT / Summary)",
+        orderMerchantBtn: "Order via Telebirr / Bank Merchant",
+        lblModalYear: "Academic Year / Edition",
+        lblModalFormat: "File Format",
+        lblModalLang: "Language",
+        lblModalAccess: "Access / Price",
+        lblModalOverview: "Overview & Purpose",
+        lblModalContents: "Included Sections / Workbook Sheets",
+        lblModalAttribution: "Source Attribution & Copyright Compliance",
+        btnModalClose: "Close",
+        emptyTitle: "No matching resources found",
+        emptyDesc: "Try adjusting your search keywords, changing the academic year, or resetting the category filters.",
+        emptyResetBtn: "Reset All Filters",
+        govTitle1: "Copyright & Source Integrity",
+        govDesc1: "Official Ministry of Education and NBE materials are clearly attributed as verified public references. Practice exams and Excel tools are original Hub creations.",
+        govTitle2: "Safe Merchant Checkout",
+        govDesc2: "Commercial Excel workbooks use verified Telebirr & Bank Merchant APIs. Personal account numbers, PINs, and OTPs are never requested or exposed in code.",
+        govTitle3: "Live Catalogue Management",
+        govDesc3: "Administrators can upload new exam years, study guides, and Excel tools immediately using the Admin Upload portal without touching source code.",
+        footerNote: "Functional Searchable Library & Merchant Prototype · Built for Ethiopian Students & Professionals",
+        adminModalTitle: "Admin Resource Publisher",
+        adminModalSub: "Add a new bilingual resource directly to the live catalogue",
+        btnCancelAdmin: "Cancel",
+        btnPublishAdmin: "Publish to Catalogue"
+      },
+      am: {
+        brandTitle: "የኢትዮጵያ ዲጂታል ማዕከል",
+        brandSubtitle: "Ethio Digital Hub · የትምህርት እና የንግድ ዲጂታል ቤተ-መጻሕፍት",
+        btnAdminLabel: "አዲስ ፋይል ጫን",
+        heroBadge: "የተረጋገጡ የትምህርት ማጣቀሻዎች እና ወጥ የኢትዮጵያ ቢዝነስ ቴምፕሌቶች",
+        heroHeading: "ይማሩ። ይስሩ። ይደጉ።",
+        heroSubheading: "የኢትዮጵያ ሥርዓተ-ትምህርት መመሪያዎች፣ የ12ኛ ክፍል መግቢያ እና የዩኒቨርሲቲ መውጫ ፈተና መለማመጃዎች፣ የኤክሴል ዳሽቦርዶች እና የሂሳብ መዝገብ ቴምፕሌቶች በአማርኛ እና በእንግሊዝኛ።",
+        searchPlaceholder: "በክፍል ደረጃ፣ በትምህርት ዓይነት፣ በፈተና ዓመት ወይም በኤክሴል ዳሽቦርድ ይፈልጉ...",
+        searchBtnText: "ፈልግ",
+        popularSearchesLabel: "ፈጣን መፈለጊያ:",
+        categories: {
+          all: "ሁሉም ፋይሎች",
+          education: "ትምህርት",
+          business: "ንግድ እና ፋይናንስ",
+          excel: "ኤክሴል እና ዳሽቦርድ",
+          career: "ስራ እና ክትትልና ግምገማ (M&E)"
+        },
+        years: {
+          all: "ሁሉም ዓመታት",
+          "2026": "2018 ዓ.ም (2026)",
+          "2025": "2017 ዓ.ም (2025)",
+          "2024": "2016 ዓ.ም (2024)",
+          "Evergreen": "ቋሚ ቴምፕሌቶች (Evergreen)"
+        },
+        access: {
+          all: "ሁሉም (ነፃ እና የሚከፈልባቸው)",
+          free: "ነፃ ፋይሎች (Free)",
+          premium: "የሚከፈልባቸው (ETB)"
+        },
+        verifiedBadge: "የተረጋገጠ የህዝብ ማጣቀሻ",
+        originalBadge: "የማዕከሉ ወጥ ዝግጅት",
+        freeLabel: "ነፃ",
+        etbLabel: "ብር",
+        previewBtn: "ዝርዝር ይመልከቱ",
+        downloadFreeBtn: "በነፃ ያውርዱ (Download Sample)",
+        orderMerchantBtn: "በቴሌብር / ባንክ ነጋዴ ይዘዙ",
+        lblModalYear: "የትምህርት ዓመት",
+        lblModalFormat: "የፋይል ዓይነት",
+        lblModalLang: "ቋንቋ",
+        lblModalAccess: "ዋጋ / አገልግሎት",
+        lblModalOverview: "አጠቃላይ መግለጫ",
+        lblModalContents: "በውስጡ የተካተቱ ክፍሎች / ገጾች",
+        lblModalAttribution: "የምንጭ ማረጋገጫ እና የቅጂ መብት",
+        btnModalClose: "ዝጋ",
+        emptyTitle: "ምንም ተዛማጅ ፋይል አልተገኘም",
+        emptyDesc: "የፍለጋ ቃሉን ይቀይሩ ወይም የዓመት እና የዘርፍ ማጣሪያዎችን እንደገና ያስተካክሉ።",
+        emptyResetBtn: "ማጣሪያዎችን አጽዳ",
+        govTitle1: "የቅጂ መብት እና የምንጭ ታማኝነት",
+        govDesc1: "የትምህርት ሚኒስቴር እና የብሔራዊ ባንክ ሰነዶች በግልጽ ተጠቅሰዋል። የመለማመጃ ፈተናዎች እና የኤክሴል ቴምፕሌቶች በማዕከሉ የተዘጋጁ ናቸው።",
+        govTitle2: "ደህንነቱ የተጠበቀ የክፍያ ስርዓት",
+        govDesc2: "የሚከፈልባቸው የኤክሴል ቴምፕሌቶች በይፋዊ የቴሌብር እና የባንክ ነጋዴ (Merchant) ስርዓት ብቻ ይስተናገዳሉ። የግል ሚስጥር ቁጥር (PIN) አይጠየቅም።",
+        govTitle3: "ቀጥታ የካታሎግ አስተዳደር",
+        govDesc3: "አስተዳዳሪዎች አዳዲስ የፈተና ዓመታትን እና የቢዝነስ ቴምፕሌቶችን ያለምንም የኮድ እውቀት በቀጥታ መጫን ይችላሉ።",
+        footerNote: "የኢትዮጵያ ዲጂታል ማዕከል · ለተማሪዎች እና ለባለሙያዎች የተዘጋጀ",
+        adminModalTitle: "አዲስ ፋይል መጫኛ (Admin)",
+        adminModalSub: "አዲስ የትምህርት ወይም የቢዝነስ ፋይል በቀጥታ ወደ ካታሎጉ ያስገቡ",
+        btnCancelAdmin: "ሰርዝ",
+        btnPublishAdmin: "ወደ ካታሎግ ጫን"
+      }
+    };
+
+    // Pre-Populated Initial Catalogue (12 Realistic Ethiopian Context Resources)
+    let resourcesCatalogue = [
+      {
+        id: "res-01",
+        category: "education",
+        verifiedType: "verified",
+        language: "English & Amharic",
+        year: "2026",
+        yearLabelEn: "2026 (2018 E.C.)",
+        yearLabelAm: "2018 ዓ.ም (2026)",
+        format: "PDF",
+        access: "free",
+        priceETB: 0,
+        titleEn: "Ethiopian General Education Curriculum Framework (KG–Grade 12)",
+        titleAm: "የኢትዮጵያ አጠቃላይ ትምህርት ሥርዓተ-ትምህርት ማዕቀፍ (ከKG–12ኛ ክፍል)",
+        descEn: "Official competency-based curriculum structure, subject syllabi outlines, and learning outcomes aligned with the Ministry of Education standards.",
+        descAm: "በትምህርት ሚኒስቴር ደረጃዎች መሠረት የተዘጋጀ የትምህርት ዓይነቶች ዝርዝር፣ የብቃት መለኪያዎች እና የመማሪያ ማዕቀፍ ማጣቀሻ።",
+        contentsEn: [
+          "Section 1: Competency-Based Education Philosophy & Core Values",
+          "Section 2: Primary & Middle School (Grades 1–8) Subject Matrix",
+          "Section 3: Secondary School (Grades 9–12) Natural & Social Science Streams",
+          "Section 4: Continuous Assessment & National Examination Guidelines"
+        ],
+        contentsAm: [
+          "ክፍል 1፡ በብቃት ላይ የተመሰረተ የትምህርት ፍልስፍና",
+          "ክፍል 2፡ የመጀመሪያ እና መካከለኛ ደረጃ (1ኛ–8ኛ ክፍል) የትምህርት ዓይነቶች",
+          "ክፍል 3፡ የሁለተኛ ደረጃ (9ኛ–12ኛ ክፍል) የተፈጥሮ እና ማህበራዊ ሳይንስ ዘርፎች",
+          "ክፍል 4፡ የተከታታይ ምዘና እና የብሔራዊ ፈተና መመሪያዎች"
+        ],
+        attributionEn: "Verified Public Reference: Federal Democratic Republic of Ethiopia Ministry of Education (MoE) Open Curriculum Documentation.",
+        attributionAm: "የተረጋገጠ የህዝብ ማጣቀሻ፡ የኢፌዴሪ ትምህርት ሚኒስቴር ክፍት የሥርዓተ-ትምህርት ሰነድ።",
+        tags: ["curriculum", "moe", "grade 12", "grade 8", "syllabus", "ትምህርት ሚኒስቴር"]
+      },
+      {
+        id: "res-02",
+        category: "education",
+        verifiedType: "original",
+        language: "English & Amharic",
+        year: "2026",
+        yearLabelEn: "2026 (2018 E.C.)",
+        yearLabelAm: "2018 ዓ.ም (2026)",
+        format: "PDF",
+        access: "free",
+        priceETB: 0,
+        titleEn: "Grade 12 University Entrance Exam (EUEE) Economics Practice & Solutions",
+        titleAm: "የ12ኛ ክፍል ዩኒቨርሲቲ መግቢያ ፈተና (EUEE) የኢኮኖሚክስ መለማመጃ እና ማብራሪያ",
+        descEn: "100 original multiple-choice practice questions modeled on recent EUEE patterns covering microeconomics, macroeconomics, and Ethiopian economic policy with step-by-step solutions.",
+        descAm: "በአዲሱ የ12ኛ ክፍል መግቢያ ፈተና ስልት የተዘጋጁ 100 የኢኮኖሚክስ ጥያቄዎች ከዝርዝር መልስ እና ማብራሪያ ጋር።",
+        contentsEn: [
+          "Part A: Demand, Supply, Elasticity & Consumer Behavior (30 Questions)",
+          "Part B: National Income Accounting (GDP), Inflation & Unemployment (35 Questions)",
+          "Part C: Monetary Policy, Fiscal Policy & Ethiopian Development Plans (35 Questions)",
+          "Answer Key with Detailed Step-by-Step Explanations"
+        ],
+        contentsAm: [
+          "ክፍል ሀ፡ የፍላጎት፣ አቅርቦት እና የተጠቃሚዎች ባህሪ ጥያቄዎች (30 ጥያቄዎች)",
+          "ክፍል ለ፡ ብሔራዊ ገቢ (GDP)፣ የዋጋ ግሽበት እና ስራ አጥነት (35 ጥያቄዎች)",
+          "ክፍል ሐ፡ የገንዘብ እና ፊስካል ፖሊሲ እንዲሁም የኢትዮጵያ የልማት እቅዶች (35 ጥያቄዎች)",
+          "የመልስ መፍቻ እና ዝርዝር ማብራሪያ"
+        ],
+        attributionEn: "Original Hub Resource: Independently authored by Ethio Digital Hub Economics educators for exam preparation.",
+        attributionAm: "የማዕከሉ ወጥ ዝግጅት፡ ለተማሪዎች ዝግጅት በኢትዮጵያ ዲጂታል ማዕከል ባለሙያዎች የተዘጋጀ።",
+        tags: ["entrance", "euee", "grade 12", "economics", "exam", "መግቢያ ፈተና", "ኢኮኖሚክስ"]
+      },
+      {
+        id: "res-03",
+        category: "education",
+        verifiedType: "original",
+        language: "English",
+        year: "2026",
+        yearLabelEn: "2026 (2018 E.C.)",
+        yearLabelAm: "2018 ዓ.ም (2026)",
+        format: "PDF",
+        access: "free",
+        priceETB: 0,
+        titleEn: "University Exit Exam: Economics & Business Administration Mock Pack",
+        titleAm: "የዩኒቨርሲቲ መውጫ ፈተና (Exit Exam)፡ የኢኮኖሚክስ እና ቢዝነስ አስተዳደር ሙከራ",
+        descEn: "Comprehensive Exit Exam preparation workbook aligned with Ethiopian Higher Education competency blueprints for graduating Economics, Management, and Accounting students.",
+        descAm: "ለተመራቂ የኢኮኖሚክስ፣ ማኔጅመንት እና አካውንቲንግ ተማሪዎች በከፍተኛ ትምህርት መውጫ ፈተና ብሉፕሪንት መሠረት የተዘጋጀ መለማመጃ።",
+        contentsEn: [
+          "Module 1: Econometrics, Quantitative Methods & Research Design",
+          "Module 2: Development Economics & Ethiopian Macroeconomic Structure",
+          "Module 3: Financial Management, Strategic Planning & Organizational Behavior",
+          "Full 120-Question Timed Simulation & Rationale Guide"
+        ],
+        contentsAm: [
+          "ሞጁል 1፡ ኢኮኖሜትሪክስ እና የጥናት ዘዴዎች",
+          "ሞጁል 2፡ የልማት ኢኮኖሚክስ እና የኢትዮጵያ ማክሮ ኢኮኖሚ",
+          "ሞጁል 3፡ የፋይናንስ አስተዳደር እና ስትራቴጂካዊ እቅድ",
+          "120 የሙከራ ጥያቄዎች ከመልስ ማብራሪያ ጋር"
+        ],
+        attributionEn: "Original Hub Resource: Created based on public higher education competency themes without reproducing restricted exam papers.",
+        attributionAm: "የማዕከሉ ወጥ ዝግጅት፡ በከፍተኛ ትምህርት የብቃት መለኪያ ጭብጦች ላይ ተመስርቶ የተዘጋጀ።",
+        tags: ["exit exam", "university", "economics", "management", "መውጫ ፈተና"]
+      },
+      {
+        id: "res-04",
+        category: "education",
+        verifiedType: "original",
+        language: "English & Amharic",
+        year: "2025",
+        yearLabelEn: "2025 (2017 E.C.)",
+        yearLabelAm: "2017 ዓ.ም (2025)",
+        format: "PDF",
+        access: "free",
+        priceETB: 0,
+        titleEn: "Grade 8 & 10 Mathematics & General Science Bilingual Study Guide",
+        titleAm: "የ8ኛ እና 10ኛ ክፍል ሂሳብ እና አጠቃላይ ሳይንስ የሁለት ቋንቋ የጥናት መመሪያ",
+        descEn: "Clear side-by-side English and Amharic formula summaries, worked examples, and ministry-style regional exam practice exercises for Grade 8 and Grade 10 learners.",
+        descAm: "የሂሳብ ቀመሮችን እና የሳይንስ ጽንሰ-ሀሳቦችን በእንግሊዝኛ እና በአማርኛ ጎን ለጎን የሚያብራራ የጥናት እና የፈተና መለማመጃ መጽሐፍ።",
+        contentsEn: [
+          "Unit 1: Algebra, Linear Equations & Geometry Formulas (EN/AM)",
+          "Unit 2: Fundamentals of Physics, Chemistry & Biology Terminology",
+          "Unit 3: 60 Regional Ministry Practice Questions with Worked Solutions"
+        ],
+        contentsAm: [
+          "ምዕራፍ 1፡ አልጀብራ እና የጂኦሜትሪ ቀመሮች በእንግሊዝኛ እና በአማርኛ",
+          "ምዕራፍ 2፡ የፊዚክስ፣ ኬሚስትሪ እና ባዮሎጂ መሠረታዊ ቃላት",
+          "ምዕራፍ 3፡ 60 የክልል ፈተና መለማመጃ ጥያቄዎች ከመፍትሄ ጋር"
+        ],
+        attributionEn: "Original Hub Resource: Authored by bilingual STEM educators for Ethiopian middle and secondary students.",
+        attributionAm: "የማዕከሉ ወጥ ዝግጅት፡ ለኢትዮጵያ ተማሪዎች በሁለት ቋንቋ የተዘጋጀ የጥናት መመሪያ።",
+        tags: ["grade 8", "grade 10", "math", "science", "bilingual", "8ኛ ክፍል", "ሂሳብ"]
+      },
+      {
+        id: "res-05",
+        category: "excel",
+        verifiedType: "original",
+        language: "English",
+        year: "Evergreen",
+        yearLabelEn: "Evergreen / 2026 Ready",
+        yearLabelAm: "ቋሚ ቴምፕሌት (2026)",
+        format: "XLSX",
+        access: "premium",
+        priceETB: 350,
+        titleEn: "Bank Branch KPI & Balanced Scorecard (BSC) Excel Dashboard",
+        titleAm: "የባንክ ቅርንጫፍ የስራ አፈጻጸም (KPI) እና Balanced Scorecard ኤክሴል ዳሽቦርድ",
+        descEn: "Automated Excel performance dashboard tailored for Ethiopian commercial bank branches and corporate units. Tracks deposit mobilization, FCY targets, NPL ratios, digital onboarding, and BSC weighted scores.",
+        descAm: "ለኢትዮጵያ ባንኮች ቅርንጫፎች እና የስራ ክፍሎች የተዘጋጀ ራስ-ሰር የኤክሴል ዳሽቦርድ። የተቀማጭ ገንዘብ እድገት፣ የውጭ ምንዛሪ ግኝት፣ ብድር አመላለስ እና የBSC ነጥብ ያሰላል።",
+        contentsEn: [
+          "Sheet 1: Executive Visual Dashboard (Dynamic Charts & RAG Status Indicators)",
+          "Sheet 2: Monthly Deposit, Loan & FCY Target vs. Actual Tracker",
+          "Sheet 3: Balanced Scorecard (Financial, Customer, Internal Process, Learning) Calculator",
+          "Sheet 4: Automated Variance & Management Commentary Generator"
+        ],
+        contentsAm: [
+          "ገጽ 1፡ ዋና የአመራር ዳሽቦርድ (ግራፎች እና የአፈጻጸም አመልካቾች)",
+          "ገጽ 2፡ ወርሃዊ የተቀማጭ ገንዘብ፣ ብድር እና የውጭ ምንዛሪ እቅድ ከክንውን ንጽጽር",
+          "ገጽ 3፡ የBalanced Scorecard ነጥብ ማስያ",
+          "ገጽ 4፡ የልዩነት ትንተና እና የሪፖርት ማጠቃለያ"
+        ],
+        attributionEn: "Original Hub Resource: Built specifically for Ethiopian banking performance management and strategic reporting.",
+        attributionAm: "የማዕከሉ ወጥ ዝግጅት፡ ለኢትዮጵያ የባንክ ዘርፍ የአፈጻጸም ክትትል የተዘጋጀ የኤክሴል ቴምፕሌት።",
+        tags: ["bank", "kpi", "bsc", "dashboard", "excel", "performance", "ባንክ", "ዳሽቦርድ"]
+      },
+      {
+        id: "res-06",
+        category: "excel",
+        verifiedType: "original",
+        language: "English & Amharic",
+        year: "2026",
+        yearLabelEn: "2026 (2018 E.C.)",
+        yearLabelAm: "2018 ዓ.ም (2026)",
+        format: "XLSX",
+        access: "premium",
+        priceETB: 250,
+        titleEn: "Small Business Accounting & Ethiopian VAT/Withholding Tracker",
+        titleAm: "የአነስተኛ ንግድ ሂሳብ መዝገብ እና የኢትዮጵያ VAT / Withholding መከታተያ",
+        descEn: "Complete bookkeeping workbook for Ethiopian SMEs, shops, and consultancies. Automatically calculates 15% VAT, 2% Withholding Tax, monthly profit & loss, and cash balance.",
+        descAm: "ለኢትዮጵያ አነስተኛ እና መካከለኛ ንግዶች የተዘጋጀ የተሟላ የሂሳብ መዝገብ። 15% ተ.እ.ታ (VAT)፣ 2% ዊዝሆልዲንግ ታክስ እና ወርሃዊ ትርፍና ኪሳራ በራሱ ያሰላል።",
+        contentsEn: [
+          "Sheet 1: Business Financial Summary & Cash Flow Overview",
+          "Sheet 2: Daily Sales & Output VAT (15%) Ledger",
+          "Sheet 3: Expense, Purchase & Input VAT / Withholding (2%) Register",
+          "Sheet 4: Monthly Income Statement (Profit & Loss) Ready for Tax Filing"
+        ],
+        contentsAm: [
+          "ገጽ 1፡ አጠቃላይ የንግድ ፋይናንስ እና የጥሬ ገንዘብ ፍሰት ማጠቃለያ",
+          "ገጽ 2፡ የዕለት ሽያጭ እና የ15% VAT መመዝገቢያ",
+          "ገጽ 3፡ የወጪዎች እና የ2% Withholding ታክስ መመዝገቢያ",
+          "ገጽ 4፡ ወርሃዊ የትርፍ እና ኪሳራ መግለጫ"
+        ],
+        attributionEn: "Original Hub Resource: Designed to simplify daily record-keeping for Ethiopian business owners.",
+        attributionAm: "የማዕከሉ ወጥ ዝግጅት፡ ለኢትዮጵያ ነጋዴዎች የዕለት ተዕለት ሂሳብ አያያዝን ለማቅለል የተዘጋጀ።",
+        tags: ["vat", "tax", "accounting", "sme", "excel", "bookkeeping", "ሂሳብ", "ታክስ"]
+      },
+      {
+        id: "res-07",
+        category: "career",
+        verifiedType: "original",
+        language: "English",
+        year: "Evergreen",
+        yearLabelEn: "Evergreen / NGO Standard",
+        yearLabelAm: "ቋሚ ቴምፕሌት (NGO)",
+        format: "XLSX",
+        access: "premium",
+        priceETB: 300,
+        titleEn: "NGO Project M&E Indicator Tracking Table (ITT) & Logframe Suite",
+        titleAm: "የመንግስታዊ ያልሆኑ ድርጅቶች (NGO) የM&E አመልካች መከታተያ እና Logframe ቴምፕሌት",
+        descEn: "Professional MEAL toolkit for NGO coordinators and managers in Ethiopia. Includes automated Indicator Tracking Table (ITT), disaggregation by gender/region, baseline-target-actual variance, and donor reporting charts.",
+        descAm: "በኢትዮጵያ ለሚሰሩ የNGO የክትትልና ግምገማ (MEAL) ባለሙያዎች የተዘጋጀ። የፕሮጀክት አመልካቾችን በጾታ እና በክልል ከፋፍሎ የሚያሳይ እና ለለጋሾች ሪፖርት ዝግጁ የሆነ ቴምፕሌት።",
+        contentsEn: [
+          "Sheet 1: Executive MEAL Dashboard & Burn-Rate vs. Achievement Chart",
+          "Sheet 2: Master Indicator Tracking Table (ITT) with Auto-Percentage Calculation",
+          "Sheet 3: Logical Framework (Logframe) Matrix & Means of Verification",
+          "Sheet 4: Data Quality Assessment (DQA) Checklist for Field Teams"
+        ],
+        contentsAm: [
+          "ገጽ 1፡ ዋና የMEAL ዳሽቦርድ እና የአፈጻጸም ግራፍ",
+          "ገጽ 2፡ ዋና የአመልካቾች መከታተያ ሰንጠረዥ (ITT)",
+          "ገጽ 3፡ የLogframe ማትሪክስ እና የማረጋገጫ ዘዴዎች",
+          "ገጽ 4፡ የመረጃ ጥራት መመዘኛ (DQA) ቼክሊስት"
+        ],
+        attributionEn: "Original Hub Resource: Crafted by experienced Development Economics & MEAL specialists in Addis Ababa.",
+        attributionAm: "የማዕከሉ ወጥ ዝግጅት፡ በልማት ኢኮኖሚክስ እና M&E ባለሙያዎች የተዘጋጀ።",
+        tags: ["m&e", "meal", "ngo", "itt", "logframe", "evaluation", "ክትትልና ግምገማ"]
+      },
+      {
+        id: "res-08",
+        category: "excel",
+        verifiedType: "original",
+        language: "English & Amharic",
+        year: "Evergreen",
+        yearLabelEn: "Evergreen / Template",
+        yearLabelAm: "ቋሚ ቴምፕሌት",
+        format: "XLSX",
+        access: "free",
+        priceETB: 0,
+        titleEn: "Inventory & Stock Reorder Management System (Excel)",
+        titleAm: "የንብረት እና የዕቃ ክምችት መቆጣጠሪያ ሲስተም (Excel)",
+        descEn: "Ready-to-use stock control spreadsheet for retail shops, pharmacies, and warehouses. Tracks stock-in, stock-out, unit cost, valuation, and automatic low-stock reorder alerts.",
+        descAm: "ለሱቆች፣ ለመድኃኒት ቤቶች እና ለመጋዘኖች የሚሆን የዕቃ ክምችት መቆጣጠሪያ። ገቢ እና ወጪ ዕቃዎችን ይመዘግባል፤ ዕቃ ሲያልቅም ማስጠንቀቂያ ያሳያል።",
+        contentsEn: [
+          "Sheet 1: Current Stock Balance & Low-Stock Reorder Alert View",
+          "Sheet 2: Goods Received (Stock-In) Log",
+          "Sheet 3: Sales / Issued Goods (Stock-Out) Log"
+        ],
+        contentsAm: [
+          "ገጽ 1፡ የቀረ ዕቃ ብዛት እና ማስጠንቀቂያ (Reorder Alert)",
+          "ገጽ 2፡ ገቢ ዕቃዎች መመዝገቢያ",
+          "ገጽ 3፡ ወጪ ዕቃዎች መመዝገቢያ"
+        ],
+        attributionEn: "Original Hub Resource: Free community business tool provided by Ethio Digital Hub.",
+        attributionAm: "የማዕከሉ ወጥ ዝግጅት፡ በኢትዮጵያ ዲጂታል ማዕከል በነፃ የቀረበ የቢዝነስ መገልገያ።",
+        tags: ["inventory", "stock", "warehouse", "excel", "free", "ንብረት", "ክምችት"]
+      },
+      {
+        id: "res-09",
+        category: "business",
+        verifiedType: "verified",
+        language: "English & Amharic",
+        year: "2026",
+        yearLabelEn: "2026 (2018 E.C.)",
+        yearLabelAm: "2018 ዓ.ም (2026)",
+        format: "PDF",
+        access: "free",
+        priceETB: 0,
+        titleEn: "Ethiopian Business Plan & NBE Financial Literacy Handbook",
+        titleAm: "የኢትዮጵያ የቢዝነስ እቅድ አዘገጃጀት እና የፋይናንስ እውቀት መመሪያ",
+        descEn: "Practical guide combining National Bank of Ethiopia (NBE) financial literacy principles, business registration steps in Ethiopia, and a bankable business plan structure for startups and MSMEs.",
+        descAm: "የኢትዮጵያ ብሔራዊ ባንክ የፋይናንስ እውቀት መርሆዎችን፣ የንግድ ምዝገባ ሂደቶችን እና ለባንክ ብድር የሚሆን የቢዝነስ እቅድ አዘገጃጀትን ያካተተ መመሪያ።",
+        contentsEn: [
+          "Chapter 1: Business Licensing & Registration Steps in Ethiopia",
+          "Chapter 2: Savings, Credit Management & NBE Financial Literacy Core Concepts",
+          "Chapter 3: Step-by-Step Bankable Business Plan Template (Market, Operations, Finance)"
+        ],
+        contentsAm: [
+          "ምዕራፍ 1፡ በኢትዮጵያ የንግድ ፈቃድ እና ምዝገባ ሂደቶች",
+          "ምዕራፍ 2፡ ቁጠባ፣ የብድር አጠቃቀም እና የብሔራዊ ባንክ የፋይናንስ መርሆዎች",
+          "ምዕራፍ 3፡ ለባንክ ብድር የሚቀርብ የቢዝነስ እቅድ አጻጻፍ መመሪያ"
+        ],
+        attributionEn: "Verified Public & Original Guide: Incorporates public financial education frameworks from the National Bank of Ethiopia (NBE).",
+        attributionAm: "የተረጋገጠ ማጣቀሻ እና ወጥ መመሪያ፡ የኢትዮጵያ ብሔራዊ ባንክ የፋይናንስ ትምህርት መርሆዎችን ያካተተ።",
+        tags: ["business plan", "nbe", "financial literacy", "startup", "ቢዝነስ እቅድ", "ብሔራዊ ባንክ"]
+      },
+      {
+        id: "res-10",
+        category: "business",
+        verifiedType: "original",
+        language: "English & Amharic",
+        year: "2026",
+        yearLabelEn: "2026 (2018 E.C.)",
+        yearLabelAm: "2018 ዓ.ም (2026)",
+        format: "XLSX",
+        access: "premium",
+        priceETB: 200,
+        titleEn: "Payroll & Ethiopian Income Tax / Pension Calculator (2026)",
+        titleAm: "የደመወዝ መክፈያ (Payroll) እና የኢትዮጵያ የስራ ግብር / ጡረታ ማስያ",
+        descEn: "Automated monthly payroll generator for Ethiopian organizations and businesses. Computes progressive employment income tax, 7% employee pension, 11% employer pension, overtime, and printable payslips.",
+        descAm: "ለኢትዮጵያ ድርጅቶች የተዘጋጀ ወርሃዊ የደመወዝ ማስያ። የስራ ግብር፣ የ7% የሰራተኛ እና 11% የአሰሪ ጡረታ መዋጮ፣ የትርፍ ሰዓት ክፍያ እና የደመወዝ ደረሰኝ (Payslip) በራሱ ያዘጋጃል።",
+        contentsEn: [
+          "Sheet 1: Monthly Master Payroll Register (Basic Salary, Allowances, OT, Tax, Pension, Net Pay)",
+          "Sheet 2: Automatic Tax Bracket & Pension Formula Engine",
+          "Sheet 3: Printable Individual Employee Payslip Generator"
+        ],
+        contentsAm: [
+          "ገጽ 1፡ ወርሃዊ ጠቅላላ የደመወዝ መዝገብ (Payroll Sheet)",
+          "ገጽ 2፡ የስራ ግብር እና የጡረታ መዋጮ ማስያ ቀመር",
+          "ገጽ 3፡ ለእያንዳንዱ ሰራተኛ የሚታተም የደመወዝ ደረሰኝ (Payslip)"
+        ],
+        attributionEn: "Original Hub Resource: Engineered for Ethiopian HR and finance teams with transparent, editable tax formulas.",
+        attributionAm: "የማዕከሉ ወጥ ዝግጅት፡ ለኢትዮጵያ የሰው ሀብት እና ፋይናንስ ባለሙያዎች የተዘጋጀ።",
+        tags: ["payroll", "income tax", "pension", "salary", "hr", "ደመወዝ", "ግብር", "ጡረታ"]
+      },
+      {
+        id: "res-11",
+        category: "excel",
+        verifiedType: "original",
+        language: "English",
+        year: "Evergreen",
+        yearLabelEn: "Evergreen / Finance",
+        yearLabelAm: "ቋሚ ቴምፕሌት",
+        format: "XLSX",
+        access: "free",
+        priceETB: 0,
+        titleEn: "Loan Amortization & Microfinance Repayment Schedule Tool",
+        titleAm: "የባንክ ብድር እና ማይክሮ ፋይናንስ አመላለስ ማስያ ቴምፕሌት",
+        descEn: "Compare reducing-balance and flat-rate loan schedules in ETB. Ideal for SME borrowers, credit officers, and microfinance clients planning monthly principal and interest repayments.",
+        descAm: "በኢትዮጵያ ብር የሚወሰዱ የባንክ እና ማይክሮ ፋይናንስ ብድሮችን ወርሃዊ ክፍያ፣ ወለድ እና ቀሪ ዕዳ ለማስላት የሚያገለግል ነፃ የኤክሴል መገልገያ።",
+        contentsEn: [
+          "Sheet 1: Loan Parameters Input (Principal ETB, Interest Rate, Tenure, Grace Period)",
+          "Sheet 2: Month-by-Month Amortization Schedule (Principal vs. Interest Breakdown)",
+          "Sheet 3: Early Repayment Savings Simulator"
+        ],
+        contentsAm: [
+          "ገጽ 1፡ የብድር መጠን፣ ወለድ እና ጊዜ ማስገቢያ",
+          "ገጽ 2፡ ወርሃዊ የብድር እና የወለድ ክፍያ ሰንጠረዥ",
+          "ገጽ 3፡ ብድርን ቀድሞ በመክፈል የሚገኝ የወለድ ቅናሽ ማስያ"
+        ],
+        attributionEn: "Original Hub Resource: Free financial planning tool for Ethiopian borrowers and credit analysts.",
+        attributionAm: "የማዕከሉ ወጥ ዝግጅት፡ ለተበዳሪዎች እና ለብድር ባለሙያዎች በነፃ የቀረበ።",
+        tags: ["loan", "amortization", "microfinance", "bank", "interest", "ብድር", "ወለድ"]
+      },
+      {
+        id: "res-12",
+        category: "career",
+        verifiedType: "original",
+        language: "English",
+        year: "2026",
+        yearLabelEn: "2026 Edition",
+        yearLabelAm: "የ2026 እትም",
+        format: "Interactive Guide",
+        access: "free",
+        priceETB: 0,
+        titleEn: "M&E, Economics & Strategic Planning CV + Interview Toolkit",
+        titleAm: "የM&E፣ ኢኮኖሚክስ እና ስትራቴጂክ እቅድ ባለሙያዎች የCV እና ቃለ-መጠይቅ መመሪያ",
+        descEn: "Tailored career toolkit for Ethiopian professionals applying to international NGOs (Save the Children, Oxfam, CRS), banks, and development consultancies. Includes 3 CV architectures and competency interview frameworks.",
+        descAm: "በዓለም አቀፍ ድርጅቶች (NGOs)፣ ባንኮች እና የጥናት ተቋማት ለሚወዳደሩ የኢትዮጵያ ባለሙያዎች የተዘጋጀ የCV አጻጻፍ እና የቃለ-መጠይቅ መመሪያ።",
+        contentsEn: [
+          "Part 1: Three Specialized CV Profiles (MEAL Coordinator, Strategy/KPI Analyst, Data/Research)",
+          "Part 2: Quantifying Achievements in Development Economics & Banking",
+          "Part 3: Structured STAR Responses for NGO & Corporate Competency Interviews"
+        ],
+        contentsAm: [
+          "ክፍል 1፡ ሶስት ልዩ የCV አወቃቀሮች (MEAL፣ ስትራቴጂ እና ዳታ ትንተና)",
+          "ክፍል 2፡ የስራ ውጤቶችን በቁጥር አስደግፎ የማቅረብ ዘዴ",
+          "ክፍል 3፡ ለNGO እና ለባንክ ቃለ-መጠይቆች የሚሆኑ የመልስ አሰጣጥ ስልቶች"
+        ],
+        attributionEn: "Original Hub Resource: Developed to help Ethiopian economists and analysts present authentic, high-impact applications.",
+        attributionAm: "የማዕከሉ ወጥ ዝግጅት፡ የኢትዮጵያ ባለሙያዎች ተወዳዳሪ የስራ ማመልከቻ እንዲያዘጋጁ የተዘጋጀ።",
+        tags: ["cv", "interview", "career", "meal", "strategy", "economics", "ስራ", "ቃለ መጠይቅ"]
+      }
+    ];
+
+    // Initialize Application
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFilterControls();
+      renderResources();
+      updateStaticTranslations();
+    });
+
+    // Switch Language ('en' | 'am')
+    function setLanguage(lang) {
+      currentLang = lang;
+      const btnEn = document.getElementById('btnLangEn');
+      const btnAm = document.getElementById('btnLangAm');
+
+      if (lang === 'en') {
+        btnEn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-emerald-800 shadow-sm cursor-pointer";
+        btnAm.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer";
+      } else {
+        btnAm.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-emerald-800 shadow-sm cursor-pointer";
+        btnEn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer";
+      }
+
+      updateStaticTranslations();
+      renderFilterControls();
+      renderResources();
+    }
+
+    // Update all static UI text elements when language changes
+    function updateStaticTranslations() {
+      const t = uiStrings[currentLang];
+      document.getElementById('brandTitle').textContent = t.brandTitle;
+      document.getElementById('brandSubtitle').textContent = t.brandSubtitle;
+      document.getElementById('btnAdminLabel').textContent = t.btnAdminLabel;
+      document.getElementById('heroBadge').textContent = t.heroBadge;
+      document.getElementById('heroHeading').textContent = t.heroHeading;
+      document.getElementById('heroSubheading').textContent = t.heroSubheading;
+      document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+      document.getElementById('searchBtnText').textContent = t.searchBtnText;
+      document.getElementById('popularSearchesLabel').textContent = t.popularSearchesLabel;
+      document.getElementById('legendVerified').textContent = t.verifiedBadge;
+      document.getElementById('legendOriginal').textContent = t.originalBadge;
+      document.getElementById('emptyTitle').textContent = t.emptyTitle;
+      document.getElementById('emptyDesc').textContent = t.emptyDesc;
+      document.getElementById('emptyResetBtn').textContent = t.emptyResetBtn;
+      document.getElementById('govTitle1').textContent = t.govTitle1;
+      document.getElementById('govDesc1').textContent = t.govDesc1;
+      document.getElementById('govTitle2').textContent = t.govTitle2;
+      document.getElementById('govDesc2').textContent = t.govDesc2;
+      document.getElementById('govTitle3').textContent = t.govTitle3;
+      document.getElementById('govDesc3').textContent = t.govDesc3;
+      document.getElementById('footerNote').textContent = t.footerNote;
+      document.getElementById('adminModalTitle').textContent = t.adminModalTitle;
+      document.getElementById('adminModalSub').textContent = t.adminModalSub;
+      document.getElementById('btnCancelAdmin').textContent = t.btnCancelAdmin;
+      document.getElementById('btnPublishAdmin').innerHTML = `<i class="fa-solid fa-plus mr-1"></i> ${t.btnPublishAdmin}`;
+    }
+
+    // Render Category Pills, Year Dropdown, and Access Dropdown
+    function renderFilterControls() {
+      const t = uiStrings[currentLang];
+      const catContainer = document.getElementById('categoryPills');
+      const categories = [
+        { key: 'all', icon: 'fa-border-all', label: t.categories.all },
+        { key: 'education', icon: 'fa-graduation-cap', label: t.categories.education },
+        { key: 'business', icon: 'fa-briefcase', label: t.categories.business },
+        { key: 'excel', icon: 'fa-file-excel', label: t.categories.excel },
+        { key: 'career', icon: 'fa-chart-line', label: t.categories.career }
+      ];
+
+      catContainer.innerHTML = categories.map(cat => {
+        const isActive = selectedCategory === cat.key;
+        const activeClasses = isActive
+          ? "bg-emerald-800 text-white shadow-sm border-emerald-800"
+          : "bg-slate-50 text-slate-700 hover:bg-slate-100 border-slate-200";
+        return `
+          <button
+            onclick="selectCategory('${cat.key}')"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${activeClasses}"
+          >
+            <i class="fa-solid ${cat.icon} ${isActive ? 'text-amber-300' : 'text-slate-400'}"></i>
+            <span>${cat.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Preserve current dropdown selections
+      const yearSelect = document.getElementById('yearFilter');
+      const prevYear = yearSelect.value || 'all';
+      yearSelect.innerHTML = Object.entries(t.years).map(([val, label]) =>
+        `<option value="${val}" ${val === prevYear ? 'selected' : ''}>${label}</option>`
+      ).join('');
+
+      const accessSelect = document.getElementById('accessFilter');
+      const prevAccess = accessSelect.value || 'all';
+      accessSelect.innerHTML = Object.entries(t.access).map(([val, label]) =>
+        `<option value="${val}" ${val === prevAccess ? 'selected' : ''}>${label}</option>`
+      ).join('');
+    }
+
+    function selectCategory(catKey) {
+      selectedCategory = catKey;
+      renderFilterControls();
+      renderResources();
+    }
+
+    function quickSearch(term) {
+      const input = document.getElementById('searchInput');
+      input.value = term;
+      handleFilterChange();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      handleFilterChange();
+    }
+
+    function resetAllFilters() {
+      selectedCategory = 'all';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('yearFilter').value = 'all';
+      document.getElementById('accessFilter').value = 'all';
+      renderFilterControls();
+      renderResources();
+    }
+
+    function handleFilterChange() {
+      const searchVal = document.getElementById('searchInput').value.trim();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (searchVal.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderResources();
+    }
+
+    // Filter & Render Catalogue Cards
+    function renderResources() {
+      const t = uiStrings[currentLang];
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const yearFilter = document.getElementById('yearFilter').value || 'all';
+      const accessFilter = document.getElementById('accessFilter').value || 'all';
+
+      const filtered = resourcesCatalogue.filter(item => {
+        // Category check
+        if (selectedCategory !== 'all' && item.category !== selectedCategory) return false;
+        // Year check
+        if (yearFilter !== 'all' && item.year !== yearFilter) return false;
+        // Access check
+        if (accessFilter !== 'all' && item.access !== accessFilter) return false;
+        // Keyword check across EN, AM, tags, format, year
+        if (query) {
+          const haystack = [
+            item.titleEn,
+            item.titleAm,
+            item.descEn,
+            item.descAm,
+            item.format,
+            item.year,
+            item.yearLabelEn,
+            ...(item.tags || [])
+          ].join(' ').toLowerCase();
+          return haystack.includes(query);
+        }
+        return true;
+      });
+
+      // Update counts
+      const freeCount = filtered.filter(i => i.access === 'free').length;
+      const paidCount = filtered.filter(i => i.access === 'premium').length;
+      document.getElementById('resultsCountText').textContent = currentLang === 'en'
+        ? `Showing ${filtered.length} resource${filtered.length === 1 ? '' : 's'}`
+        : `${filtered.length} ፋይሎች ተገኝተዋል`;
+      document.getElementById('statsFreePaidText').textContent = currentLang === 'en'
+        ? `${freeCount} Free · ${paidCount} Commercial Templates`
+        : `${freeCount} ነፃ · ${paidCount} የሚከፈልባቸው`;
+
+      const grid = document.getElementById('resourceGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(item => {
+        const primaryTitle = currentLang === 'en' ? item.titleEn : item.titleAm;
+        const secondaryTitle = currentLang === 'en' ? item.titleAm : item.titleEn;
+        const description = currentLang === 'en' ? item.descEn : item.descAm;
+        const yearDisplay = currentLang === 'en' ? item.yearLabelEn : item.yearLabelAm;
+        const categoryLabel = t.categories[item.category] || item.category;
+
+        // Format Icon & Colors
+        let formatBadgeClass = "bg-slate-100 text-slate-700 border-slate-200";
+        let formatIcon = "fa-file-lines";
+        if (item.format === "XLSX") {
+          formatBadgeClass = "bg-emerald-50 text-emerald-800 border-emerald-200";
+          formatIcon = "fa-file-excel";
+        } else if (item.format === "PDF") {
+          formatBadgeClass = "bg-rose-50 text-rose-800 border-rose-200";
+          formatIcon = "fa-file-pdf";
+        } else {
+          formatBadgeClass = "bg-indigo-50 text-indigo-800 border-indigo-200";
+          formatIcon = "fa-compass";
+        }
+
+        // Source Verification Indicator
+        const isVerified = item.verifiedType === 'verified';
+        const verificationBadge = isVerified
+          ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50/90 px-2 py-0.5 rounded-md border border-emerald-200/80" title="${t.verifiedBadge}">
+               <i class="fa-solid fa-circle-check text-[10px]"></i> ${currentLang === 'en' ? 'Verified Public' : 'የተረጋገጠ'}
+             </span>`
+          : `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-800 bg-amber-50/90 px-2 py-0.5 rounded-md border border-amber-200/80" title="${t.originalBadge}">
+               <i class="fa-solid fa-star text-[10px] text-amber-500"></i> ${currentLang === 'en' ? 'Original Hub' : 'የማዕከሉ ዝግጅት'}
+             </span>`;
+
+        // Price / Access Pill
+        const pricePill = item.access === 'free'
+          ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-100/80 text-emerald-900 font-bold text-xs">${t.freeLabel}</span>`
+          : `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-950 font-extrabold text-xs border border-amber-300/70">${item.priceETB} ${t.etbLabel}</span>`;
+
+        return `
+          <article class="group bg-white rounded-2xl border border-slate-200/90 hover:border-emerald-600/50 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden">
+            <div class="p-5">
+              <!-- Top Metadata Row -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg">
+                  ${categoryLabel}
+                </span>
+                ${verificationBadge}
+              </div>
+
+              <!-- Title & Bilingual Subtitle -->
+              <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-800 transition-colors leading-snug mb-1">
+                ${primaryTitle}
+              </h3>
+              <p class="text-xs text-slate-500 font-medium mb-3 line-clamp-1">
+                ${secondaryTitle}
+              </p>
+
+              <!-- Description -->
+              <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed line-clamp-3 mb-4">
+                ${description}
+              </p>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="px-5 py-3.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md border text-[11px] font-bold ${formatBadgeClass}">
+                  <i class="fa-solid ${formatIcon}"></i> ${item.format}
+                </span>
+                <span class="text-[11px] font-medium text-slate-500">
+                  ${yearDisplay}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                ${pricePill}
+                <button
+                  onclick="openPreviewModal('${item.id}')"
+                  class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-emerald-800 text-white text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  ${t.previewBtn}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =====================================================================
+    // PREVIEW MODAL & REAL CLIENT-SIDE FILE DOWNLOAD LOGIC
+    // =====================================================================
+    function openPreviewModal(resourceId) {
+      const item = resourcesCatalogue.find(r => r.id === resourceId);
+      if (!item) return;
+
+      activeResourceId = resourceId;
+      const t = uiStrings[currentLang];
+
+      // Populate Modal Header & Metadata
+      document.getElementById('modalTitle').textContent = currentLang === 'en' ? item.titleEn : item.titleAm;
+      document.getElementById('modalSecondaryTitle').textContent = currentLang === 'en' ? item.titleAm : item.titleEn;
+      document.getElementById('modalYear').textContent = currentLang === 'en' ? item.yearLabelEn : item.yearLabelAm;
+      document.getElementById('modalFormat').textContent = item.format;
+      document.getElementById('modalLang').textContent = item.language;
+
+      const priceEl = document.getElementById('modalPrice');
+      if (item.access === 'free') {
+        priceEl.textContent = currentLang === 'en' ? 'Free (ነፃ)' : 'ነፃ (Free)';
+        priceEl.className = "font-bold text-emerald-700";
+      } else {
+        priceEl.textContent = `${item.priceETB} ${t.etbLabel}`;
+        priceEl.className = "font-extrabold text-amber-700";
+      }
+
+      // Badges
+      const catLabel = t.categories[item.category] || item.category;
+      const verLabel = item.verifiedType === 'verified' ? t.verifiedBadge : t.originalBadge;
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold">${catLabel}</span>
+        <span class="px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-800 text-xs font-semibold">${verLabel}</span>
+      `;
+
+      // Labels
+      document.getElementById('lblModalYear').textContent = t.lblModalYear;
+      document.getElementById('lblModalFormat').textContent = t.lblModalFormat;
+      document.getElementById('lblModalLang').textContent = t.lblModalLang;
+      document.getElementById('lblModalAccess').textContent = t.lblModalAccess;
+      document.getElementById('lblModalOverview').textContent = t.lblModalOverview;
+      document.getElementById('lblModalContents').textContent = t.lblModalContents;
+      document.getElementById('lblModalAttribution').textContent = t.lblModalAttribution;
+      document.getElementById('btnModalClose').textContent = t.btnModalClose;
+
+      // Body Text & Contents
+      document.getElementById('modalDescription').textContent = currentLang === 'en' ? item.descEn : item.descAm;
+      document.getElementById('modalAttributionText').textContent = currentLang === 'en' ? item.attributionEn : item.attributionAm;
+
+      const contentsList = currentLang === 'en' ? item.contentsEn : item.contentsAm;
+      document.getElementById('modalContentsList').innerHTML = contentsList.map(line => `
+        <li class="flex items-start gap-2.5">
+          <i class="fa-solid fa-check text-emerald-600 mt-1 text-xs"></i>
+          <span>${line}</span>
+        </li>
+      `).join('');
+
+      // Hide checkout box initially
+      const checkoutBox = document.getElementById('merchantCheckoutBox');
+      checkoutBox.classList.add('hidden');
+
+      // Primary Action Button
+      const actionArea = document.getElementById('modalPrimaryActionArea');
+      if (item.access === 'free') {
+        actionArea.innerHTML = `
+          <button onclick="downloadResourceFile('${item.id}')" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-download"></i>
+            <span>${t.downloadFreeBtn}</span>
+          </button>
+        `;
+      } else {
+        document.getElementById('checkoutAmountBadge').textContent = `${item.priceETB} ETB`;
+        actionArea.innerHTML = `
+          <button onclick="revealMerchantCheckout()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>${t.orderMerchantBtn} (${item.priceETB} ETB)</span>
+          </button>
+        `;
+      }
+
+      document.getElementById('previewModal').classList.remove('hidden');
+    }
+
+    function closePreviewModal() {
+      document.getElementById('previewModal').classList.add('hidden');
+      activeResourceId = null;
+    }
+
+    function revealMerchantCheckout() {
+      const box = document.getElementById('merchantCheckoutBox');
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function simulateMerchantPayment() {
+      if (!activeResourceId) return;
+      showToast(currentLang === 'en'
+        ? "Merchant payment verified (Demo). Generating your template package..."
+        : "የነጋዴ ክፍያ ተረጋግጧል (ሙከራ)። ፋይልዎ እየወረደ ነው..."
+      );
+      downloadResourceFile(activeResourceId, true);
+    }
+
+    // Generates a genuine downloadable file client-side (.csv for Excel templates, .txt for PDF/Guides)
+    function downloadResourceFile(resourceId, isPaidSample = false) {
+      const item = resourcesCatalogue.find(r => r.id === resourceId);
+      if (!item) return;
+
+      const safeSlug = item.titleEn.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      let content = "";
+      let mimeType = "text/plain;charset=utf-8";
+      let extension = "txt";
+
+      if (item.format === "XLSX") {
+        // Generate a structured CSV workbook preview that opens cleanly in Microsoft Excel
+        extension = "csv";
+        mimeType = "text/csv;charset=utf-8";
+        content = [
+          `"ETHIO DIGITAL HUB (የኢትዮጵያ ዲጂታል ማዕከል) - EXCEL TEMPLATE STRUCTURE"`,
+          `"Resource Title (EN)","${item.titleEn}"`,
+          `"Resource Title (AM)","${item.titleAm}"`,
+          `"Edition / Year","${item.yearLabelEn}"`,
+          `"License Type","${isPaidSample ? 'Verified Merchant Order (' + item.priceETB + ' ETB)' : 'Free Community Edition'}"`,
+          `""`,
+          `"INCLUDED WORKBOOK SHEETS & STRUCTURE"`,
+          ...item.contentsEn.map((c, idx) => `"Sheet ${idx + 1}","${c}"`),
+          `""`,
+          `"SAMPLE DATA TABLE (READY FOR EXCEL)"`,
+          `"Item / Indicator","Target / Budget (ETB)","Actual / Result (ETB)","Achievement (%)","Status"`,
+          `"Q1 Operational Target","250000","242500","97.0%","On Track"`,
+          `"Q2 Operational Target","300000","315000","105.0%","Exceeded"`,
+          `"Q3 Operational Target","320000","298000","93.1%","Monitor"`
+        ].join("\n");
+      } else {
+        // Generate a formatted bilingual study/reference document
+        extension = "txt";
+        content = [
+          "====================================================================",
+          "ETHIO DIGITAL HUB | የኢትዮጵያ ዲጂታል ማዕከል",
+          "Bilingual Ethiopian Education & Business Resource Library",
+          "====================================================================",
+          "",
+          `TITLE (EN): ${item.titleEn}`,
+          `TITLE (AM): ${item.titleAm}`,
+          `CATEGORY:   ${item.category.toUpperCase()}`,
+          `YEAR:       ${item.yearLabelEn} / ${item.yearLabelAm}`,
+          `FORMAT:     ${item.format} (Summary & Reference Edition)`,
+          "",
+          "--------------------------------------------------------------------",
+          "OVERVIEW (ENGLISH)",
+          "--------------------------------------------------------------------",
+          item.descEn,
+          "",
+          "--------------------------------------------------------------------",
+          "አጠቃላይ መግለጫ (አማርኛ)",
+          "--------------------------------------------------------------------",
+          item.descAm,
+          "",
+          "--------------------------------------------------------------------",
+          "INCLUDED SECTIONS / OUTLINE",
+          "--------------------------------------------------------------------",
+          ...item.contentsEn.map((c, i) => `${i + 1}. ${c}`),
+          "",
+          "--------------------------------------------------------------------",
+          "SOURCE ATTRIBUTION & COPYRIGHT NOTICE",
+          "--------------------------------------------------------------------",
+          item.attributionEn,
+          item.attributionAm,
+          "===================================================================="
+        ].join("\n");
+      }
+
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${safeSlug}.${extension}`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      if (!isPaidSample) {
+        showToast(currentLang === 'en'
+          ? `Downloaded "${item.titleEn}"`
+          : `"${item.titleAm}" በተሳካ ሁኔታ ወርዷል`
+        );
+      }
+    }
+
+    // =====================================================================
+    // ADMIN UPLOAD / PUBLISH NEW RESOURCE MODAL LOGIC
+    // =====================================================================
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.remove('hidden');
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    function togglePriceInput() {
+      const access = document.getElementById('inputAccess').value;
+      const priceInput = document.getElementById('inputPrice');
+      if (access === 'premium') {
+        priceInput.disabled = false;
+        priceInput.className = "w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600";
+        if (Number(priceInput.value) === 0) priceInput.value = 250;
+      } else {
+        priceInput.disabled = true;
+        priceInput.value = 0;
+        priceInput.className = "w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-100 text-slate-500 focus:outline-none";
+      }
+    }
+
+    function handleAdminSubmit(event) {
+      event.preventDefault();
+
+      const titleEn = document.getElementById('inputTitleEn').value.trim();
+      const titleAm = document.getElementById('inputTitleAm').value.trim();
+      const category = document.getElementById('inputCategory').value;
+      const year = document.getElementById('inputYear').value;
+      const format = document.getElementById('inputFormat').value;
+      const verifiedType = document.getElementById('inputVerified').value;
+      const access = document.getElementById('inputAccess').value;
+      const priceETB = access === 'premium' ? Math.max(10, Number(document.getElementById('inputPrice').value)) : 0;
+      const descEn = document.getElementById('inputDescEn').value.trim();
+      const descAm = document.getElementById('inputDescAm').value.trim();
+
+      const yearMapEn = {
+        "2026": "2026 (2018 E.C.)",
+        "2025": "2025 (2017 E.C.)",
+        "2024": "2024 (2016 E.C.)",
+        "Evergreen": "Evergreen / Template"
+      };
+      const yearMapAm = {
+        "2026": "2018 ዓ.ም (2026)",
+        "2025": "2017 ዓ.ም (2025)",
+        "2024": "2016 ዓ.ም (2024)",
+        "Evergreen": "ቋሚ ቴምፕሌት"
+      };
+
+      const newResource = {
+        id: "res-" + Date.now(),
+        category,
+        verifiedType,
+        language: "English & Amharic",
+        year,
+        yearLabelEn: yearMapEn[year] || year,
+        yearLabelAm: yearMapAm[year] || year,
+        format,
+        access,
+        priceETB,
+        titleEn,
+        titleAm,
+        descEn,
+        descAm,
+        contentsEn: [
+          "Section 1: Core Overview & Bilingual Guidelines",
+          "Section 2: Structured Practice Exercises / Interactive Tables",
+          "Section 3: Summary Reference & Verification Notes"
+        ],
+        contentsAm: [
+          "ክፍል 1፡ ዋና ማብራሪያ እና መመሪያ",
+          "ክፍል 2፡ የተደራጁ መለማመጃዎች / ሰንጠረዦች",
+          "ክፍል 3፡ ማጠቃለያ እና የማረጋገጫ ማስታወሻ"
+        ],
+        attributionEn: verifiedType === 'verified'
+          ? "Verified Public Reference: Added via Ethio Digital Hub Administrator Portal."
+          : "Original Hub Resource: Published via Ethio Digital Hub Administrator Portal.",
+        attributionAm: verifiedType === 'verified'
+          ? "የተረጋገጠ የህዝብ ማጣቀሻ፡ በአስተዳዳሪ የተጫነ።"
+          : "የማዕከሉ ወጥ ዝግጅት፡ በአስተዳዳሪ የተጫነ።",
+        tags: [category, year, format.toLowerCase(), "new"]
+      };
+
+      // Prepend new resource to the top of the live catalogue
+      resourcesCatalogue.unshift(newResource);
+
+      // Reset form & close modal
+      document.getElementById('adminUploadForm').reset();
+      togglePriceInput();
+      closeAdminModal();
+
+      // Reset filters to 'all' so user immediately sees their newly published item
+      selectedCategory = 'all';
+      document.getElementById('yearFilter').value = 'all';
+      document.getElementById('accessFilter').value = 'all';
+      renderFilterControls();
+      renderResources();
+
+      showToast(currentLang === 'en'
+        ? `Published "${titleEn}" to the live catalogue!`
+        : `"${titleAm}" ወደ ካታሎጉ በተሳካ ሁኔታ ገብቷል!`
+      );
+    }
+
+    // Toast Notification Helper
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = message;
+
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 3500);
+    }
+
+    // Close modals on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePreviewModal();
+        closeAdminModal();
+      }
+    });
+  </script>
+</body>
+</html>
